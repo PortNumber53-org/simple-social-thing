@@ -139,12 +139,23 @@ func (h *Handler) CollectNews(w http.ResponseWriter, r *http.Request) {
 	// Fetch and parse all feeds in parallel
 	headlines := fetchFeedsConcurrently(r.Context(), feeds)
 
+	// Parse each feed date once, then sort the decorated headlines so the
+	// comparator does not re-parse dates on every comparison.
+	type rankedHeadline struct {
+		headline  newsHeadline
+		published time.Time
+	}
+	ranked := make([]rankedHeadline, len(headlines))
+	for i, h := range headlines {
+		ranked[i] = rankedHeadline{headline: h, published: parseRSSDate(h.PublishedDate)}
+	}
+
 	// Sort by published date (newest first), undated items go last
-	sort.SliceStable(headlines, func(i, j int) bool {
-		ti := parseRSSDate(headlines[i].PublishedDate)
-		tj := parseRSSDate(headlines[j].PublishedDate)
+	sort.SliceStable(ranked, func(i, j int) bool {
+		ti := ranked[i].published
+		tj := ranked[j].published
 		if ti.IsZero() && tj.IsZero() {
-			return headlines[i].Title < headlines[j].Title
+			return ranked[i].headline.Title < ranked[j].headline.Title
 		}
 		if ti.IsZero() {
 			return false
@@ -154,6 +165,9 @@ func (h *Handler) CollectNews(w http.ResponseWriter, r *http.Request) {
 		}
 		return ti.After(tj)
 	})
+	for i := range ranked {
+		headlines[i] = ranked[i].headline
+	}
 
 	// Limit to 100 headlines
 	if len(headlines) > 100 {
