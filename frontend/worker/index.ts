@@ -2102,8 +2102,6 @@ async function handleLibrarySync(request: Request, env: Env): Promise<Response> 
 	const backendOrigin = getBackendUrl(env, request);
 	const headers = buildCorsHeaders(request);
 	const sid = await getSidUserId(request, env, headers, { allowLocalAutoCreate: true });
-	const requestUrl = request.url;
-	const isLocal = new URL(requestUrl).hostname === 'localhost' || new URL(requestUrl).hostname === '127.0.0.1';
 
 	if (request.method === 'OPTIONS') {
 		headers.set('Access-Control-Allow-Methods', 'POST,OPTIONS');
@@ -2682,7 +2680,6 @@ async function handleSunoSync(request: Request, env: Env): Promise<Response> {
 	const backendOrigin = getBackendUrl(env, request);
 	const headers = buildCorsHeaders(request);
 	const sid = await getSidUserId(request, env, headers, { allowLocalAutoCreate: true });
-	const requestUrl = request.url;
 
 	if (request.method === 'OPTIONS') {
 		headers.set('Access-Control-Allow-Methods', 'POST,OPTIONS');
@@ -2813,7 +2810,6 @@ async function handleSunoTracksList(request: Request, env: Env): Promise<Respons
 	const backendOrigin = getBackendUrl(env, request);
 	const headers = buildCorsHeaders(request);
 	const sid = await getSidUserId(request, env, headers, { allowLocalAutoCreate: true });
-	const requestUrl = request.url;
 
 	if (request.method === 'OPTIONS') {
 		headers.set('Access-Control-Allow-Methods', 'GET,OPTIONS');
@@ -2847,7 +2843,6 @@ async function handleSunoApiKey(request: Request, env: Env): Promise<Response> {
 	const backendOrigin = getBackendUrl(env, request);
 	const headers = buildCorsHeaders(request);
 	const sid = await getSidUserId(request, env, headers, { allowLocalAutoCreate: true });
-	const requestUrl = request.url;
 	if (request.method === 'OPTIONS') {
 		headers.set('Access-Control-Allow-Methods', 'GET,PUT,OPTIONS');
 		headers.set('Access-Control-Allow-Headers', request.headers.get('Access-Control-Request-Headers') || 'Content-Type');
@@ -2973,7 +2968,6 @@ export function getFrontendUrl(env: Env, request: Request): string {
 }
 
 async function startInstagramOAuth(request: Request, env: Env): Promise<Response> {
-  const url = publicUrlForRequest(request);
   const frontendOrigin = getFrontendUrl(env, request);
   const clientUrl = frontendOrigin.replace(/\/_worker\/.*/, '');
   const redirectUri = new URL('/api/integrations/instagram/callback', frontendOrigin).toString();
@@ -3555,7 +3549,6 @@ async function handleTikTokScopes(request: Request, env: Env): Promise<Response>
 }
 
 async function startFacebookOAuth(request: Request, env: Env): Promise<Response> {
-  const url = publicUrlForRequest(request);
   const frontendOrigin = getFrontendUrl(env, request);
   const clientUrl = frontendOrigin.replace(/\/_worker\/.*/, '');
   const redirectUri = new URL('/api/integrations/facebook/callback', frontendOrigin).toString();
@@ -3893,7 +3886,6 @@ async function handleFacebookPages(request: Request, env: Env): Promise<Response
 }
 
 async function startYouTubeOAuth(request: Request, env: Env): Promise<Response> {
-  const url = publicUrlForRequest(request);
   const frontendOrigin = getFrontendUrl(env, request);
   const clientUrl = frontendOrigin.replace(/\/_worker\/.*/, '');
   const redirectUri = new URL('/api/integrations/youtube/callback', frontendOrigin).toString();
@@ -4107,7 +4099,6 @@ async function handleYouTubeCallback(request: Request, env: Env): Promise<Respon
 }
 
 async function startPinterestOAuth(request: Request, env: Env): Promise<Response> {
-  const url = publicUrlForRequest(request);
   const frontendOrigin = getFrontendUrl(env, request);
   const clientUrl = frontendOrigin.replace(/\/_worker\/.*/, '');
   const redirectUri = new URL('/api/integrations/pinterest/callback', frontendOrigin).toString();
@@ -4301,7 +4292,6 @@ async function handlePinterestCallback(request: Request, env: Env): Promise<Resp
 }
 
 async function startThreadsOAuth(request: Request, env: Env): Promise<Response> {
-  const url = publicUrlForRequest(request);
   const frontendOrigin = getFrontendUrl(env, request);
   const clientUrl = frontendOrigin.replace(/\/_worker\/.*/, '');
   const redirectUri = new URL('/api/integrations/threads/callback', frontendOrigin).toString();
