@@ -7,6 +7,7 @@ pipeline {
   options {
     timestamps()
     skipDefaultCheckout(false)
+    disableConcurrentBuilds()
   }
 
   environment {
