@@ -1,6 +1,6 @@
 module github.com/PortNumber53/simple-social-thing/backend
 
-go 1.25.0
+go 1.26.0
 
 require (
 	github.com/DATA-DOG/go-sqlmock v1.5.2
@@ -12,8 +12,8 @@ require (
 	github.com/lib/pq v1.10.9
 	github.com/rs/cors v1.11.0
 	github.com/stripe/stripe-go/v79 v79.12.0
-	golang.org/x/image v0.41.0
-	golang.org/x/net v0.55.0
+	golang.org/x/image v0.49.0
+	golang.org/x/net v0.65.0
 	golang.org/x/time v0.3.0
 )
 
