@@ -1,5 +1,7 @@
 # Human To Do — Simple-Social-Thing
 
+Master checklist: [HUMAN_TO_DO.md](../HUMAN_TO_DO.md)
+
 Updated: 2026-12-22
 
 ## Pending
